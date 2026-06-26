@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>圣诞粒子树</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app" aria-label="3D 圣诞粒子树">
+      <canvas id="scene"></canvas>
+
+      <section class="topbar" aria-label="控制区">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <h1>圣诞粒子树</h1>
+            <p>拖拽旋转，滚轮缩放，也可以开启摄像头用手势控制。</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="cameraToggle" class="icon-button wide-button" type="button" title="开启手势控制" aria-label="开启手势控制">
+            <span aria-hidden="true">手势</span>
+          </button>
+          <button id="toggleTree" class="icon-button wide-button primary" type="button" title="切换圣诞树或散开" aria-label="切换圣诞树或散开">
+            <span aria-hidden="true">切换</span>
+          </button>
+          <button id="sparkle" class="icon-button wide-button" type="button" title="闪耀一下" aria-label="闪耀一下">
+            <span aria-hidden="true">闪耀</span>
+          </button>
+          <label class="icon-button file-button" title="上传照片挂饰" aria-label="上传照片挂饰">
+            <span aria-hidden="true">照片</span>
+            <input id="photoInput" type="file" accept="image/*" multiple />
+          </label>
+        </div>
+      </section>
+
+      <section class="gesture-panel" aria-label="手势摄像头预览">
+        <video id="cameraPreview" playsinline muted></video>
+        <div class="gesture-copy">
+          <strong id="gestureLabel">手势未开启</strong>
+          <span id="gestureHint">点击“手势”后用手掌控制。</span>
+        </div>
+      </section>
+
+      <section class="help-panel" aria-label="使用说明">
+        <h2>怎么玩</h2>
+        <ul>
+          <li><b>张开手掌</b>：粒子散开。</li>
+          <li><b>握拳</b>：回到圣诞树。</li>
+          <li><b>移动手</b>：调整观察视角。</li>
+          <li><b>拇指和食指</b>：分开放大，合拢缩小。</li>
+          <li><b>上传照片</b>：生成树上的拍立得挂饰。</li>
+        </ul>
+      </section>
+
+      <aside class="status" aria-label="状态">
+        <span id="modeLabel">圣诞树模式</span>
+        <span id="particleCount">5200 个粒子</span>
+        <span id="cameraStatus">摄像头关闭</span>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
